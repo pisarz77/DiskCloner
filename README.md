@@ -28,7 +28,7 @@ A Windows 10/11 system disk cloning application that clones the currently runnin
 
 - Windows 10 or Windows 11
 - Administrator privileges (required for disk operations)
-- .NET 8.0 Runtime
+- .NET 10.0 Runtime
 - USB 3.0+ connection recommended for optimal performance
 
 ## Building
@@ -60,7 +60,7 @@ Or build and run the executable:
 
 ```bash
 dotnet build --configuration Release
-# Run: DiskCloner.UI\bin\Release\net8.0-windows\DiskCloner.UI.exe
+# Run: DiskCloner.UI\bin\Release\net10.0-windows\DiskCloner.UI.exe
 ```
 
 ## Usage

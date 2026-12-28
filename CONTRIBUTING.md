@@ -24,7 +24,7 @@ Enhancement suggestions are tracked as GitHub issues. Provide a clear descriptio
 
 ## Development Setup
 
-1. Requirements: Windows 10/11, .NET 8.0 SDK, Visual Studio 2022.
+1. Requirements: Windows 10/11, .NET 10.0 SDK, Visual Studio 2026.
 2. The project must be run **As Administrator** for debugger attachment when testing live cloning operations.
 
 Thank you for contributing to make Disk Cloner safer and better!

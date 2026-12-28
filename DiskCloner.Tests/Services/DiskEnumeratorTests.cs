@@ -39,7 +39,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetDisksAsync_ReturnsNonEmptyList()
+    public async Task GetDisksAsync_ReturnsNonEmptyList()
     {
         // Act
         var disks = await _enumerator.GetDisksAsync();
@@ -50,7 +50,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetDisksAsync_CachesResults()
+    public async Task GetDisksAsync_CachesResults()
     {
         // Act
         var disks1 = await _enumerator.GetDisksAsync();
@@ -62,7 +62,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetDisksAsync_ForceRefreshBypassesCache()
+    public async Task GetDisksAsync_ForceRefreshBypassesCache()
     {
         // Act
         var disks1 = await _enumerator.GetDisksAsync();
@@ -74,7 +74,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetDiskAsync_ReturnsCorrectDisk()
+    public async Task GetDiskAsync_ReturnsCorrectDisk()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -95,7 +95,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetDiskAsync_ReturnsNullForInvalidDiskNumber()
+    public async Task GetDiskAsync_ReturnsNullForInvalidDiskNumber()
     {
         // Act
         var disk = await _enumerator.GetDiskAsync(999);
@@ -105,7 +105,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetSystemDiskAsync_ReturnsSystemDisk()
+    public async Task GetSystemDiskAsync_ReturnsSystemDisk()
     {
         // Act
         var systemDisk = await _enumerator.GetSystemDiskAsync();
@@ -116,7 +116,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetTargetDisksAsync_ExcludesSystemDisk()
+    public async Task GetTargetDisksAsync_ExcludesSystemDisk()
     {
         // Act
         var targetDisks = await _enumerator.GetTargetDisksAsync();
@@ -127,7 +127,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void GetTargetDisksAsync_IncludesOnlineWritableDisks()
+    public async Task GetTargetDisksAsync_IncludesOnlineWritableDisks()
     {
         // Act
         var targetDisks = await _enumerator.GetTargetDisksAsync();
@@ -159,7 +159,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void ValidateDiskAccessAsync_ReturnsFalseForInvalidDisk()
+    public async Task ValidateDiskAccessAsync_ReturnsFalseForInvalidDisk()
     {
         // Act
         var result = await _enumerator.ValidateDiskAccessAsync(999);
@@ -169,7 +169,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void DiskProperties_AreCorrectlySet()
+    public async Task DiskProperties_AreCorrectlySet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -193,7 +193,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void PartitionProperties_AreCorrectlySet()
+    public async Task PartitionProperties_AreCorrectlySet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -216,7 +216,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void SystemDiskDetection_WorksCorrectly()
+    public async Task SystemDiskDetection_WorksCorrectly()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -232,7 +232,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void DiskBusType_IsSet()
+    public async Task DiskBusType_IsSet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -250,7 +250,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void DiskIsGpt_IsSet()
+    public async Task DiskIsGpt_IsSet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -266,7 +266,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void DiskIsOnline_IsSet()
+    public async Task DiskIsOnline_IsSet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -282,7 +282,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void DiskIsReadOnly_IsSet()
+    public async Task DiskIsReadOnly_IsSet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -298,7 +298,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void DiskIsRemovable_IsSet()
+    public async Task DiskIsRemovable_IsSet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -314,7 +314,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void PartitionIsSystemPartition_IsSet()
+    public async Task PartitionIsSystemPartition_IsSet()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -330,7 +330,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void PartitionIsBootRequired_IsCorrect()
+    public async Task PartitionIsBootRequired_IsCorrect()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -356,7 +356,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void PartitionIsHidden_IsCorrect()
+    public async Task PartitionIsHidden_IsCorrect()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -382,7 +382,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void DiskToString_IncludesAllProperties()
+    public async Task DiskToString_IncludesAllProperties()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();
@@ -405,7 +405,7 @@ public class DiskEnumeratorTests
     }
 
     [Fact]
-    public async void PartitionToString_IncludesAllProperties()
+    public async Task PartitionToString_IncludesAllProperties()
     {
         // Arrange
         var disks = await _enumerator.GetDisksAsync();

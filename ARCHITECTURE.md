@@ -15,7 +15,7 @@ This document describes the architecture and design of the Disk Cloner applicati
 
 ### 1.2 Technology Stack
 
-- **Language**: C# .NET 8
+- **Language**: C# .NET 10
 - **UI Framework**: WPF (Windows Presentation Foundation)
 - **Disk APIs**: Windows API via P/Invoke (CreateFile, DeviceIoControl)
 - **Management APIs**: WMI (Windows Management Instrumentation)
@@ -729,7 +729,7 @@ Option B: Clone Encrypted (not recommended)
 2. Target disk is connected via USB (can be other interfaces)
 3. Windows 10/11 with UEFI firmware (primary target)
 4. At least 4GB RAM available
-5. .NET 8.0 runtime installed
+5. .NET 10.0 runtime installed
 6. Administrator privileges available
 
 ### 15.2 Limitations
