@@ -351,7 +351,7 @@ public class FileLoggerTests : IDisposable
     }
 
     [Fact]
-    public void LogFile_HandlesConcurrentAccess()
+    public async Task LogFile_HandlesConcurrentAccess()
     {
         // Arrange
         var tasks = new Task[10];
@@ -366,7 +366,7 @@ public class FileLoggerTests : IDisposable
         }
 
         // Act
-        Task.WaitAll(tasks);
+        await Task.WhenAll(tasks);
 
         // Assert
         var logContent = ReadLogContent();

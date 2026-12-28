@@ -11,7 +11,7 @@ public class DiskClonerEnginePartitionLayoutTests
         // 110,356,327,936 bytes was failing before because floor(MB) undersized target by ~1 MB.
         const long sourceSizeBytes = 110_356_327_936;
 
-        var sizeMb = DiskClonerEngine.GetDiskPartSizeMegabytes(sourceSizeBytes);
+        var sizeMb = DiskpartService.GetDiskPartSizeMegabytes(sourceSizeBytes);
 
         Assert.Equal(105_244, sizeMb);
         Assert.True(sizeMb * 1024L * 1024L >= sourceSizeBytes);
@@ -24,7 +24,7 @@ public class DiskClonerEnginePartitionLayoutTests
             "[{\"PartitionNumber\":1,\"Type\":\"System\",\"Offset\":1048576,\"Size\":104857600}," +
             "{\"PartitionNumber\":3,\"Type\":\"Basic\",\"Offset\":122683392,\"Size\":110356332544}]";
 
-        var partitions = DiskClonerEngine.ParseTargetPartitionLayoutJson(json);
+        var partitions = DiskpartService.ParseTargetPartitionLayoutJson(json);
 
         Assert.Equal(2, partitions.Count);
         Assert.Equal((1, "System", 104_857_600L, 1_048_576L), partitions[0]);
