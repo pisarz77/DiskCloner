@@ -36,9 +36,11 @@ jobs:
       # Reviewed old findings are listed in .gitleaksignore.
       - name: Scan for secrets
         run: |
-          "$RUNNER_TEMP/bin/gitleaks" git --ignore-gitleaks-allow --redact --no-banner --verbose --log-opts="--text --diff-merges=first-parent HEAD" .
-          # UTF-16 files: added lines with zero bytes, without those bytes
-          git log -p -U0 --text --diff-merges=first-parent HEAD | tr '\000' '\001' | LC_ALL=C grep -a '^+' | LC_ALL=C grep -a $'\001' | tr -d '\001' > "$RUNNER_TEMP/utf16" || true
+          "$RUNNER_TEMP/bin/gitleaks" git --ignore-gitleaks-allow --redact --no-banner --verbose --log-opts="--text --remerge-diff HEAD" .
+          # UTF-16 files: added lines with zero bytes, without those bytes (lines with control characters are compiled files)
+          set -o pipefail
+          git log -p -U0 --text --remerge-diff HEAD | tr '\000' '\001' |
+            LC_ALL=C sed -n $'/^+/{/\001/{/[\006\007\010\013\014\016-\037\177]/!{s/\001//g;p;};};}' > "$RUNNER_TEMP/utf16"
           "$RUNNER_TEMP/bin/gitleaks" stdin --ignore-gitleaks-allow --redact --no-banner --verbose < "$RUNNER_TEMP/utf16"
 
   trivy:
