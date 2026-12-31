@@ -36,7 +36,7 @@ jobs:
       # Reviewed old findings are listed in .gitleaksignore.
       - name: Scan for secrets
         run: |
-          "$RUNNER_TEMP/bin/gitleaks" git --redact --no-banner --verbose --log-opts=HEAD .
+          "$RUNNER_TEMP/bin/gitleaks" git --redact --no-banner --verbose --log-opts="--diff-merges=first-parent HEAD" .
 
   trivy:
     name: Trivy

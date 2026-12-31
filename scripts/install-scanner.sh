@@ -11,7 +11,9 @@ case $tool in
 esac
 tag=$(gh api "repos/$repo/releases?per_page=30" | jq -r '
   [.[] | select((.draft or .prerelease) | not)
-       | select((.published_at | fromdateiso8601) < (now - 7 * 86400))]
+       | select((.published_at | fromdateiso8601) < (now - 7 * 86400))
+       # an asset replaced later is not covered by the release date
+       | select(all(.assets[]; (.updated_at | fromdateiso8601) < (now - 7 * 86400)))]
   | max_by(.tag_name | ltrimstr("v") | split(".") | map(tonumber)) | .tag_name')
 [[ $tag == v* ]] || { echo "no $tool release older than 7 days" >&2; exit 1; }
 work=$(mktemp -d)
