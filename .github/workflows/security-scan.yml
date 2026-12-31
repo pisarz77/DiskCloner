@@ -9,12 +9,13 @@ on:
   schedule:
     - cron: "23 4 * * *"   # new CVEs appear without a push
   workflow_dispatch:
+  workflow_call:          # deploy.yml waits for this scan
 
 permissions:
   contents: read
 
 concurrency:
-  group: security-scan-${{ github.event_name }}-${{ github.ref }}
+  group: security-scan-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -31,10 +32,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/install-scanner.sh gitleaks "$RUNNER_TEMP/bin"
-      # Whole history: it takes about 2 s. Reviewed old findings are listed in .gitleaksignore.
+      # History of this commit only (HEAD): without it a secret on any other branch would block every branch and deploy.
+      # Reviewed old findings are listed in .gitleaksignore.
       - name: Scan for secrets
         run: |
-          "$RUNNER_TEMP/bin/gitleaks" git --redact --no-banner --verbose .
+          "$RUNNER_TEMP/bin/gitleaks" git --redact --no-banner --verbose --log-opts=HEAD .
 
   trivy:
     name: Trivy
