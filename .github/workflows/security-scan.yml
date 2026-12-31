@@ -1,0 +1,59 @@
+# Second line behind the local git hooks: catches commits from other computers, the GitHub web editor and --no-verify.
+# Blocks on: any secret in the pushed commits, CRITICAL dependency CVE with a fix, CRITICAL misconfiguration.
+# HIGH is listed in the log only. Images running on the hosts are scanned nightly by vuln-scan.sh (infra-home).
+name: Security scan
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 4 * * *"   # new CVEs appear without a push
+  workflow_dispatch:
+  workflow_call:          # deploy.yml waits for this scan
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  secrets:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Gitleaks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/install-scanner.sh gitleaks "$RUNNER_TEMP/bin"
+      # History of this commit only (HEAD): without it a secret on any other branch would block every branch and deploy.
+      # Reviewed old findings are listed in .gitleaksignore.
+      - name: Scan for secrets
+        run: |
+          "$RUNNER_TEMP/bin/gitleaks" git --redact --no-banner --verbose --log-opts=HEAD .
+
+  trivy:
+    name: Trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install Trivy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/install-scanner.sh trivy "$RUNNER_TEMP/bin"
+      - name: Report HIGH and CRITICAL
+        run: |
+          "$RUNNER_TEMP/bin/trivy" fs --quiet --scanners vuln,misconfig --ignore-unfixed --severity HIGH,CRITICAL .
+      - name: Block on CRITICAL
+        if: always()
+        run: |
+          "$RUNNER_TEMP/bin/trivy" fs --quiet --scanners vuln,misconfig --ignore-unfixed --severity CRITICAL --exit-code 1 .
